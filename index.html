@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vistula Task Manager Extended</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Task Manager <span class="tag">Extended</span></h1>
+    <p class="muted">Student ID: 73502 · Data stored in Supabase ·
+      <a href="statistics.html">Statistics</a> ·
+      <a href="info.json">info.json</a></p>
+  </header>
+
+  <main>
+    <p id="error" class="error" hidden></p>
+
+    <section class="card">
+      <h2>Categories</h2>
+      <ul id="categoryList" class="chips"></ul>
+      <form id="categoryForm" class="row">
+        <input id="categoryName" placeholder="New category name" required maxlength="50">
+        <button type="submit">Add category</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 id="taskFormTitle">New task</h2>
+      <form id="taskForm" class="grid">
+        <input id="taskTitle" placeholder="Title" required maxlength="120">
+        <input id="taskDescription" placeholder="Description (optional)" maxlength="300">
+        <select id="taskCategory" required></select>
+        <div class="row">
+          <button type="submit" id="taskSubmit">Add task</button>
+          <button type="button" id="cancelEdit" class="secondary" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Tasks</h2>
+      <div class="row filters">
+        <label>Category
+          <select id="filterCategory"><option value="">All</option></select>
+        </label>
+        <label>Status
+          <select id="filterStatus">
+            <option value="">All</option>
+            <option value="false">Incomplete</option>
+            <option value="true">Completed</option>
+          </select>
+        </label>
+      </div>
+      <ul id="taskList" class="tasks"></ul>
+      <p id="emptyMessage" class="muted" hidden>No tasks match the selected filters.</p>
+    </section>
+
+    <section class="card">
+      <h2>Last REST API requests</h2>
+      <ul id="requestLog" class="log"></ul>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
