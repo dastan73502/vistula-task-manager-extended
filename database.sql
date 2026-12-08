@@ -20,7 +20,13 @@ create table if not exists tasks (
 -- Speeds up filtering tasks by category
 create index if not exists tasks_category_id_idx on tasks(category_id);
 
--- 3. Row Level Security
+-- 3. Give the public API role access to the demo tables
+-- (needed when "Grant API access to new tables automatically" is off in Supabase)
+grant usage on schema public to anon;
+grant select, insert on categories to anon;
+grant select, insert, update, delete on tasks to anon;
+
+-- 4. Row Level Security
 -- Demo app without login: the public (anon) role may read and write the demo tables.
 alter table categories enable row level security;
 alter table tasks      enable row level security;
@@ -33,7 +39,7 @@ create policy "demo insert tasks" on tasks for insert to anon with check (true);
 create policy "demo update tasks" on tasks for update to anon using (true) with check (true);
 create policy "demo delete tasks" on tasks for delete to anon using (true);
 
--- 4. Sample data
+-- 5. Sample data
 insert into categories (name) values ('University'), ('Work'), ('Personal');
 
 insert into tasks (title, description, completed, category_id) values
