@@ -6,7 +6,7 @@ const apiLog = []; // last requests, shown on the page for demonstration
 
 async function loadConfig() {
   if (!config) {
-    const res = await fetch("config.json");
+    const res = await fetch("config.json", { cache: "no-store" });
     if (!res.ok) throw new Error("Cannot load config.json");
     config = await res.json();
   }
